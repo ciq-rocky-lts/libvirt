@@ -229,7 +229,7 @@
 Summary: Library providing a simple virtualization API
 Name: libvirt
 Version: 9.0.0
-Release: 10.3.1%{?dist}%{?extra_release}
+Release: 10.3.2%{?dist}%{?extra_release}
 License: LGPLv2+
 URL: https://libvirt.org/
 
@@ -313,6 +313,8 @@ Patch71: libvirt-qemu_domain-Drop-unused-variables-from-qemuDomainChrDefDropDefa
 Patch72: libvirt-9.0.0-CVE-2026-63622.patch
 # CVE-2026-18917 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/libvirt/-/raw/r9/SOURCES/libvirt-remote-Fix-integer-overflow-in-RPC-handler-for-virNodeGetFreePages-CVE-2026-18917.patch
 Patch73: libvirt-9.0.0-CVE-2026-18917.patch
+# CVE-2026-15268 - verbatim from gitlab.com: https://gitlab.com/libvirt/libvirt/-/commit/f74495c7a157618e3df6fa61079678084c4cc685.patch
+Patch74: libvirt-9.0.0-CVE-2026-15268.patch
 
 
 Requires: libvirt-daemon = %{version}-%{release}
@@ -2404,6 +2406,9 @@ exit 0
 %endif
 
 %changelog
+* Fri Dec 11 2026 pmp <packager@ciq.com> - 9.0.0-10.3.2
+- Fix CVE-2026-15268
+
 * Tue Dec 08 2026 pmp <packager@ciq.com> - 9.0.0-10.3.1
 - Fix CVE-2026-63622
 - Fix CVE-2026-18917
