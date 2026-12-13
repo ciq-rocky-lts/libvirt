@@ -289,7 +289,7 @@
 Summary: Library providing a simple virtualization API
 Name: libvirt
 Version: 10.10.0
-Release: 7.7.1%{?dist}%{?extra_release}
+Release: 7.7.2%{?dist}%{?extra_release}
 License: GPL-2.0-or-later AND LGPL-2.1-only AND LGPL-2.1-or-later AND OFL-1.1
 URL: https://libvirt.org/
 
@@ -416,6 +416,8 @@ Patch115: libvirt-qemu-process-Remove-un-updated-qemuProcessStartWarnShmem.patch
 Patch116: libvirt-10.10.0-CVE-2026-63622.patch
 # CVE-2026-18917 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/libvirt/-/raw/e24191cae101af50b13d7c92090e871885485be3/SOURCES/libvirt-remote-Fix-integer-overflow-in-RPC-handler-for-virNodeGetFreePages-CVE-2026-18917.patch
 Patch117: libvirt-10.10.0-CVE-2026-18917.patch
+# CVE-2026-15268 - adapted from gitlab.com: https://gitlab.com/libvirt/libvirt/-/commit/f74495c7a157618e3df6fa61079678084c4cc685.patch (relative to the source it adds `+#include "viruri.h"`)
+Patch118: libvirt-CVE-2026-15268-adapted.patch
 
 
 Requires: libvirt-daemon = %{version}-%{release}
@@ -2741,6 +2743,9 @@ exit 0
 %endif
 
 %changelog
+* Fri Dec 11 2026 pmp <packager@ciq.com> - 10.10.0-7.7.2
+- Fix CVE-2026-15268
+
 * Sat Nov 14 2026 pmp <packager@ciq.com> - 10.10.0-7.7.1
 - Fix CVE-2026-63622
 - Fix CVE-2026-18917
